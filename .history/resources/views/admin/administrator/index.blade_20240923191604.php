@@ -1,0 +1,105 @@
+<x-admin.layout title="Administrator">
+
+
+
+
+    <div class="container-fluid mb-5">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+
+                        {{-- Header --}}
+                        <div class="border-bottom border-dashed mb-3">
+                            <div class="row ">
+                                <div class="col-md-10 mt-1">
+                                    <h3 class="mb-3">Administrator List</h3>
+                                </div>
+                                <div class="col-md-2 d-flex justify-content-end pb-2">
+                                    <a href="/admin/administrator/register" role="button"
+                                        class="btn btn-primary btn-block btn-sm w-auto "><i
+                                            class="fa fa-user"></i>&nbsp;
+                                        Register Admin</a>
+                                </div>
+                            </div>
+                        </div>
+                        {{-- Header --}}
+
+                        {{-- Content --}}
+                        <div class="table-responsive scrollbar-overlay mx-n1 px-1">
+                            <table id="table1" class=" table table-sm fs-9 mb-0 ">
+                                <thead>
+                                    <tr>
+                                        <th>No</th>
+                                        <th>Admin</th>
+
+                                        <th>Email</th>
+                                        <th>Contact</th>
+                                        <th>Role</th>
+                                        <th style="width: 5%;">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach ($admins as $key => $admin)
+                                        @php
+                                            // Determine user's image
+$adminImage = null;
+$isLocalImage = $admin->image && Storage::exists('public/' . $admin->image);
+$isExternalImage = $admin->image && str_starts_with($admin->image, 'http');
+
+                                        @endphp
+                                        <tr>
+                                            <td>{{ $key + 1 }}</td>
+                                            <td "><span class="d-flex align-items-center" >
+                                             @if ($isLocalImage)
+                                                <div class="avatar avatar-m"><img loading="lazy"
+                                                        src="{{ asset('storage/' . $admin->image) }}"
+                                                        class="rounded-circle" alt=""></div>
+                                            @elseif ($isExternalImage)
+                                                <div class="avatar avatar-m"><img loading="lazy"
+                                                        src="{{ $admin->image }}" class="rounded-circle" alt="">
+                                                </div>
+                                            @else
+                                                <div class="avatar avatar-m">
+                                                    <div class="avatar-name rounded-circle">
+                                                        <span>{{ strtoupper(substr($admin->name, 0, 1)) }}</span> </div>
+                                                </div>
+                                    @endif
+                                    <h6 class="mb-0 ms-3 text-body">{{ $admin->name }}</h6>
+                                    </span>
+                                    </td>
+                                    <td>{{ $admin->email }}</td>
+                                    <td>{{ $admin->phone }}</td>
+                                    <td>{{ $admin->role }}</td>
+                                    <td class="text-center">
+                                        <form method="POST" action="/admin/administrator/{{ $admin->id }}">
+                                            @csrf
+                                            @method('DELETE')
+                                            <div class="btn-group">
+                                                <a href="/admin/administrator/edit/{{ $admin->id }}" role="button"
+                                                    class="btn btn-xs btn-default" data-toggle="tooltip" title="Edit">
+                                                    <i class="fas fa-edit"></i>
+                                                </a>
+                                                <button type="submit" class="btn btn-xs btn-default confirmDelete"
+                                                    data-toggle="tooltip" title="Delete">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </td>
+                                    </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                        {{-- Content --}}
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div><!-- /.container-fluid -->
+
+
+</x-admin.layout>

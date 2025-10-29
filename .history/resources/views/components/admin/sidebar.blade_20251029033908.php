@@ -1,0 +1,119 @@
+@php
+use App\Models\User;
+// Assigning user's role to $path
+
+$path = Auth::user()->role == 'Staff' ? 'staff' : strtolower(Auth::user()->role);
+ // Determining user's image
+$userImage = Auth::user()->image
+    ? (Storage::exists(Auth::user()->image)
+        ? asset('storage/' . Auth::user()->image)
+        : Auth::user()->image)
+    : null;
+@endphp
+
+<div class="collapse navbar-collapse" id="navbarVerticalCollapse">
+    <!-- scrollbar removed-->
+    <div class="navbar-vertical-content">
+      <ul class="navbar-nav flex-column" id="navbarVerticalNav">
+          {{-- main sb --}}
+        <li class="nav-item">
+          <!-- parent pages-->
+          <div class="nav-item-wrapper"><a class="nav-link dropdown-indicator label-1" href="#nv-home" role="button" data-bs-toggle="collapse" aria-expanded="false" aria-controls="nv-home">
+              <div class="d-flex align-items-center">
+                <div class="dropdown-indicator-icon"><span class="fas fa-caret-right"></span></div><span class="nav-link-icon"><span data-feather="home"></span></span><span class="nav-link-text">Home</span>
+              </div>
+            </a>
+            <div class="parent-wrapper label-1">
+              <ul class="nav collapse parent" data-bs-parent="#navbarVerticalCollapse" id="nv-home">
+                <li class="collapsed-nav-item-title d-none">Home</li>
+                <li class="nav-item"><a class="nav-link {{ request()->is('*/dashboard') ? 'active' : '' }}" href="/{{ $path }}/dashboard" data-bs-toggle="" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text">Dashboard</span></div>
+                  </a><!-- more inner pages-->
+                </li>
+                <li class="nav-item"><a class="nav-link {{ request()->is('*/profile') ? 'active' : '' }}" href="/{{ $path }}/profile" data-bs-toggle="" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text">Profile</span></div>
+                  </a><!-- more inner pages-->
+                </li>
+                <li class="nav-item"><a class="nav-link" href="dashboard/project-management.html" data-bs-toggle="" aria-expanded="false">
+                    <div class="d-flex align-items-center"><span class="nav-link-text">Calendar Bookings</span></div>
+                  </a><!-- more inner pages-->
+                </li>
+
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="nav-item">
+            <!-- label-->
+            <p class="navbar-vertical-label">Shop</p>
+            <hr class="navbar-vertical-line" />
+           <!-- parent pages-->
+            <div class="nav-item-wrapper"><a class="nav-link {{ request()->is('*/appointments') ? 'active' : '' }} label-1" href="/{{ $path }}/appointments" role="button" data-bs-toggle="" aria-expanded="false">
+                <div class="d-flex align-items-center"><span class="nav-link-icon"><span data-feather="calendar"></span></span><span class="nav-link-text-wrapper"><span class="nav-link-text">Appointments</span></span></div>
+              </a></div>
+
+
+
+               <!-- parent pages-->
+            <div class="nav-item-wrapper"><a class="nav-link dropdown-indicator label-1" href="#nv-social" role="button" data-bs-toggle="collapse" aria-expanded="false" aria-controls="nv-social">
+                <div class="d-flex align-items-center">
+                  <div class="dropdown-indicator-icon"><span class="fas fa-caret-right"></span></div><span class="nav-link-icon"><span data-feather="tag"></span></span><span class="nav-link-text">Services</span>
+                </div>
+              </a>
+              <div class="parent-wrapper label-1">
+                <ul class="nav collapse parent" data-bs-parent="#navbarVerticalCollapse" id="nv-social">
+                  <li class="collapsed-nav-item-title d-none">List</li>
+                  <li class="nav-item"><a class="nav-link " href="/{{ $path }}/service" data-bs-toggle="" aria-expanded="false">
+                      <div class="d-flex align-items-center"><span class="nav-link-text">List</span></div>
+                    </a><!-- more inner pages-->
+                  </li>
+                  <li class="nav-item"><a class="nav-link" href="/{{ $path }}/service-category" data-bs-toggle="" aria-expanded="false">
+                      <div class="d-flex align-items-center"><span class="nav-link-text">Categories</span></div>
+                    </a><!-- more inner pages-->
+                  </li>
+                  <li class="nav-item"><a class="nav-link" href="/{{ $path }}/service-tag" data-bs-toggle="" aria-expanded="false">
+                      <div class="d-flex align-items-center"><span class="nav-link-text">Tags</span></div>
+                    </a><!-- more inner pages-->
+                  </li>
+
+                </ul>
+              </div>
+            </div>
+
+          </li>
+
+          @can('admin')
+        <li class="nav-item">
+            <!-- label-->
+            <p class="navbar-vertical-label">Users</p>
+            <hr class="navbar-vertical-line" />
+            <!-- parent pages-->
+
+            <div class="nav-item-wrapper"><a class="nav-link {{ request()->is('*/admin*') ? 'active' : '' }} label-1" href="/{{ $path }}/administrator" role="button" data-bs-toggle="" aria-expanded="false">
+                <div class="d-flex align-items-center"><span class="nav-link-icon"><span data-feather="star"></span></span><span class="nav-link-text-wrapper"><span class="nav-link-text">Admins</span></span></div>
+              </a></div><!-- parent pages-->
+
+            <div class="nav-item-wrapper"><a class="nav-link {{ request()->is('*/staff*') ? 'active' : '' }} label-1" href="/{{ $path }}/staff" role="button" data-bs-toggle="" aria-expanded="false">
+                <div class="d-flex align-items-center"><span class="nav-link-icon"><span data-feather="users"></span></span><span class="nav-link-text-wrapper"><span class="nav-link-text">Staffs</span></span></div>
+              </a></div>
+
+            <div class="nav-item-wrapper"><a class="nav-link {{ request()->is('*/customer*') ? 'active' : '' }} label-1" href="/{{ $path }}/customer" role="button" data-bs-toggle="" aria-expanded="false">
+                <div class="d-flex align-items-center"><span class="nav-link-icon"><span data-feather="user"></span></span><span class="nav-link-text-wrapper"><span class="nav-link-text">Customers</span></span></div>
+              </a></div>
+            @endcan
+
+
+
+          </li>
+
+
+
+
+
+
+
+          </ul>
+        </div>
+  </div>
+  <div class="navbar-vertical-footer"><button class="btn navbar-vertical-toggle border-0 fw-semibold w-100 white-space-nowrap d-flex align-items-center"><span class="uil uil-left-arrow-to-left fs-8"></span><span class="uil uil-arrow-from-right fs-8"></span><span class="navbar-vertical-footer-text ms-2">Collapsed View</span></button></div>
+</nav>
