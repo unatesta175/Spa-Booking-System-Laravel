@@ -44,4 +44,10 @@ return [
         'expiration' => env('IMGBB_EXPIRATION', null), // in seconds, null for no expiration
     ],
 
+    'google' => [
+        'client_id' => env('GOOGLE_CLIENT_ID'),
+        'client_secret' => env('GOOGLE_CLIENT_SECRET'),
+        'redirect' => env('GOOGLE_REDIRECT_URL', 'http://127.0.0.1:8000/login/google/callback'),
+    ],
+
 ];

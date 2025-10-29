@@ -11,6 +11,13 @@ class SocialController extends Controller
 {
     public function redirect($provider)
     {
+        // Force Google to show account selection page
+        if ($provider === 'google') {
+            return Socialite::driver($provider)
+                ->with(['prompt' => 'select_account'])
+                ->redirect();
+        }
+
         return Socialite::driver($provider)->redirect();
     }
 

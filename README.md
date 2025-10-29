@@ -670,6 +670,70 @@ spa/
 
 ---
 
+## 🖼️ Image Assets & Customization
+
+This project includes Lunara Spa-specific branding and placeholder images. If you're using this as a template for your own spa business, you'll need to replace these images with your own branding materials.
+
+### Lunara Spa Specific Images
+
+These images are specific to Lunara Spa branding and should be replaced with your own:
+
+#### **1. Logo Files** (`public/assets/img/KSB/`)
+- `big-logo.png` - Main logo (used in navbar, footer, login pages)
+- `small-logo.png` - Smaller version of logo for compact displays
+
+#### **2. Service Category Images** (`public/assets/img/KSB/`)
+- `sc2.png` - Service category image (body massage)
+- Other service images may be stored here
+
+#### **3. Hero/Background Images** (`public/assets/img/KSB/`)
+- `home1.jpg` - Hero/background image (used in authentication layout pages)
+
+#### **4. Favicon** (`public/assets/img/favicons/`)
+- `faviconKSB.png` - Custom favicon for Lunara Spa (used across all pages)
+
+### Generic Slider Images
+
+The homepage uses these **generic slider images** that are **NOT Lunara-specific**. These are placeholder images and should be replaced with your own professional spa images:
+
+#### **Homepage Slider** (`public/assets/img/slider/`)
+- `11.png` - Slider image 1
+- `10.png` - Slider image 2
+- `9.png` - Slider image 3
+
+> **⚠️ IMPORTANT:** If you're deploying this for your own spa business, please replace all slider images with your own high-quality images that represent your brand and services.
+
+### How to Replace Images
+
+1. **Logo & Favicon:**
+   - Replace `public/assets/img/KSB/big-logo.png` with your main logo (recommended: PNG with transparent background)
+   - Replace `public/assets/img/KSB/small-logo.png` with your compact logo
+   - Replace `public/assets/img/favicons/faviconKSB.png` with your favicon (32x32 or 16x16 PNG)
+
+2. **Hero Images:**
+   - Replace `public/assets/img/KSB/home1.jpg` with your spa's hero image
+   - Recommended dimensions: 1920x1080 or similar high-resolution format
+
+3. **Slider Images:**
+   - Replace slider images in `public/assets/img/slider/` with your own images
+   - Maintain similar dimensions for consistent display
+   - Use high-quality images that showcase your spa's ambiance and services
+
+4. **Service Category Images:**
+   - Update service category images to match your actual services
+   - Use professional photography or licensed stock images
+
+### Image Sources Attribution
+
+The current placeholder images in this project are sourced from:
+- **Freepik** (https://www.freepik.com) - Free images under Freepik License
+- **Unsplash** (https://unsplash.com) - Free images under Unsplash License  
+- **Pexels** (https://www.pexels.com) - Free images under Pexels License
+
+**Lunara Spa Logo & Brand Identity** were created by **Muhammad Ilyas Bin Amran** as original work.
+
+---
+
 ## 🗄️ Database Schema
 
 ### Main Tables
@@ -976,5 +1040,6 @@ Contact: muhammadilyasamran@gmail.com
 ---
 
 </div>
+
 
 
